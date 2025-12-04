@@ -1,0 +1,12 @@
+{
+  "fields": [
+    {"name": "Topic", "type": "singleLineText"},
+    {"name": "Grade", "type": "singleSelect"},
+    {"name": "Objective", "type": "longText"},
+    {"name": "Misconceptions", "type": "longText"},
+    {"name": "Duration", "type": "number"},
+    {"name": "TemplateTag", "type": "singleSelect"},
+    {"name": "AI_Output", "type": "longText"},
+    {"name": "Timestamp", "type": "createdTime"}
+  ]
+}
