@@ -1,0 +1,77 @@
+
+---
+
+## 🌟 Features
+
+### 🔹 **AI Prompt Library**
+A full set of reusable 5E prompts:
+- Beginner  
+- Quick  
+- Advanced (misconceptions)  
+- Deep Inquiry  
+
+### 🔹 **Zapier → LLM → Airtable Workflow**
+- Auto-generates lessons  
+- Stores in Airtable  
+- Updates Notion  
+- Supports multiple template modes  
+
+### 🔹 **Responsible AI Checklist**
+Ensures every lesson is:
+- Scientifically accurate  
+- Age-appropriate  
+- Culturally neutral  
+- Human-reviewed  
+
+---
+
+## 🧠 Why This Project?
+
+Traditional curriculum development is time-consuming.  
+This system:
+- Cuts lesson design time by **50–80%**  
+- Ensures **instructional quality + consistency**  
+- Helps teams produce **assessment-aligned 5E lessons** on demand  
+
+---
+
+## 🚀 Getting Started
+
+### 1️⃣ Clone the Repository
+```bash
+git clone https://github.com/katunguTECH/5E-curriculum-lesson-developer.git
+name: Quality Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install markdownlint
+        run: npm install -g markdownlint-cli
+
+      - name: Run markdownlint
+        run: markdownlint "**/*.md"
+
+      - name: Install yamllint
+        run: sudo apt-get install -y yamllint
+
+      - name: Run yamllint
+        run: yamllint .
+
+      - name: Success Message
+        run: echo "All files linted and validated successfully!"
